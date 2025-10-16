@@ -1,15 +1,5 @@
 import app from "./app";
-import { Request, response, Response } from "express";
-import { questionsData } from "../Data/sampleData";
-import { aswerOptions } from "../Data/sampleData";
 import { main } from "./gemini";
-app.get("/", (req: Request, res: Response) => {
-  try {
-    let query = req.body;
-    console.log(query);
-  } catch (error) {}
-  res.send("hello");
-});
 
 // function to create the promt to get best matched options for the topic
 
@@ -73,6 +63,7 @@ const creatQuestionPromt = (option: string): string => {
 
 app.post("/", async (req, res) => {
   try {
+    console.log("post request 1");
     let query = req.body.query;
     if (query) {
       let promt = createPrompt(query);
@@ -92,7 +83,6 @@ app.post("/selection", async (req, res) => {
     if (query) {
       const promt = creatQuestionPromt(query);
       const response = await main(promt);
-      console.log(response);
       res.status(200).json(response);
     }
   } catch (error) {
